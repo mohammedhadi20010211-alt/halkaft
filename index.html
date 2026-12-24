@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="halkaft — مساحة رقمية للأفكار والمشاريع التي تستحق أن ترى النور.">
+  <title>halkaft — بداية فكرتك</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18372e;
+      --muted: #63766d;
+      --paper: #f5f3eb;
+      --green: #28664d;
+      --lime: #d4ed9c;
+      --line: rgba(24, 55, 46, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    header { height: 88px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 25px; font-weight: 800; letter-spacing: -1.5px; text-decoration: none; }
+    .brand span { color: var(--green); }
+    .nav-link { text-decoration: none; color: var(--muted); font-size: 14px; }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 64px; padding-block: 54px 86px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 13px; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #91bb65; }
+    h1 { max-width: 600px; margin: 23px 0 18px; font-size: clamp(46px, 6vw, 76px); line-height: 1.2; letter-spacing: -2.5px; }
+    h1 em { color: var(--green); font-style: normal; }
+    .intro { max-width: 470px; margin: 0; color: var(--muted); font-size: 17px; line-height: 2; }
+    .button { display: inline-flex; min-height: 52px; align-items: center; gap: 12px; margin-top: 31px; padding: 0 22px; border-radius: 8px; background: var(--green); color: white; font-size: 14px; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s; }
+    .button:hover { background: #1e513c; transform: translateY(-2px); }
+    .button span { font-size: 18px; }
+    .art { position: relative; min-height: 400px; display: grid; place-items: center; }
+    .orb { width: min(340px, 75vw); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #e8edda; }
+    .orb-inner { width: 72%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--lime); box-shadow: 0 26px 60px rgba(27, 66, 48, .18); font-size: clamp(58px, 9vw, 94px); font-weight: 800; letter-spacing: -8px; transform: rotate(-8deg); }
+    .spark { position: absolute; width: 48px; height: 48px; border: 1px solid rgba(40, 102, 77, .24); border-radius: 50%; }
+    .spark.one { top: 22px; right: 12%; }
+    .spark.two { width: 15px; height: 15px; bottom: 45px; left: 15%; background: #d4ed9c; border: 0; }
+    .note { position: absolute; left: 3%; bottom: 53px; padding: 13px 17px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.76); color: var(--muted); font-size: 12px; box-shadow: 0 12px 30px rgba(24,55,46,.06); }
+    .about { border-top: 1px solid var(--line); padding-block: 72px 88px; }
+    .about-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    h2 { margin: 0; font-size: clamp(27px, 4vw, 38px); letter-spacing: -.8px; }
+    .about-top p { max-width: 390px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { min-height: 152px; padding: 23px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.42); }
+    .card b { display: block; margin-bottom: 10px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    footer { min-height: 76px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 540px); }
+      header { height: 72px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 18px; padding-block: 55px 58px; }
+      h1 { margin-top: 18px; font-size: clamp(46px, 12vw, 66px); }
+      .intro { font-size: 15px; }
+      .art { min-height: 325px; }
+      .orb { width: 270px; }
+      .about { padding-block: 54px 62px; }
+      .about-top { align-items: start; flex-direction: column; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top" aria-label="halkaft - الصفحة الرئيسية">halkaft<span>.</span></a>
+      <a class="nav-link" href="#about">عن الموقع</a>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">أهلاً بك في halkaft</div>
+          <h1 id="hero-title">كل بداية<br>تبدأ <em>بفكرة.</em></h1>
+          <p class="intro">هذه مساحة halkaft — مكان بسيط للأفكار والمشاريع التي تستحق أن ترى النور. حوّل فكرتك إلى بداية، ودع الباقي يكبر خطوة بخطوة.</p>
+          <a class="button" href="#about">اكتشف halkaft <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="spark one"></div>
+          <div class="spark two"></div>
+          <div class="orb"><div class="orb-inner">hk</div></div>
+          <div class="note">فكرة اليوم، بداية الغد ✳</div>
+        </div>
+      </section>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-top">
+          <h2 id="about-title">بدايتك هنا.</h2>
+          <p>halkaft مساحة مفتوحة لتقديم الأفكار بطريقة واضحة وأنيقة — بسيطة في بدايتها، وجاهزة للنمو معك.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><b>بداية واضحة</b><p>عرّف الناس بفكرتك من أول زيارة، وبكلمات تعبّر عنها.</p></article>
+          <article class="card"><b>تجربة مريحة</b><p>تصميم هادئ وسهل القراءة على الجوال والكمبيوتر.</p></article>
+          <article class="card"><b>تنمو معك</b><p>هذه صفحتك الأولى؛ أضف إليها ما تريد كلما كبرت الفكرة.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand" href="#top">halkaft<span>.</span></a><span>© 2026 halkaft</span></footer>
+  </div>
+</body>
+</html>
